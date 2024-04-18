@@ -26,6 +26,7 @@ var otherTile;
 
 window.onload = function () {
   startGame();
+  document.getElementById("score").textContent = score;
 };
 
 function randomElement() {
@@ -44,8 +45,6 @@ function startGame() {
       board[r][c] = tile;
     }
   }
-  checkCrush();
-
   console.log(board);
 }
 
