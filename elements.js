@@ -13,8 +13,8 @@ var elements = [
   "Kr",
 ];
 var board = [];
-var rows = 6;
-var columns = 6;
+var rows = 9;
+var columns = 9;
 var score = 0;
 
 var board = new Array(rows);
@@ -34,6 +34,9 @@ function randomElement() {
 }
 
 function startGame() {
+  let boardElement = document.getElementById("board");
+  boardElement.style.width = `calc(var(--tile-size) * ${columns})`;
+  boardElement.style.height = `calc(var(--tile-size) * ${rows})`;
   for (let r = 0; r < rows; r++) {
     let row = [];
     for (let c = 0; c < columns; c++) {
@@ -134,6 +137,7 @@ function checkCrush() {
 
 function gameOver() {
   alert("Game Over! Your score is less than 0.");
+  score = 0;
 }
 
 function dfs(currentTile) {
