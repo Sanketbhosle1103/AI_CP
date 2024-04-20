@@ -66,45 +66,48 @@ function clickTile() {
 }
 
 function fallingTiles() {
-  for (let c = 0; c < columns; c++) {
-    let currentTile = board[rows - 1][c];
-    if (
-      currentTile.src.includes("He") ||
-      currentTile.src.includes("Ne") ||
-      currentTile.src.includes("Ar") ||
-      currentTile.src.includes("Kr") ||
-      currentTile.src.includes("Rn")
-    ) {
-      currentTile.src = "./images/star.png";
-    }
-  }
-  let delay = 100;
-  for (let c = 0; c < columns; c++) {
-    for (let r = rows - 1; r >= 0; r--) {
+  let delay = 100; // Delay for animation
+  let fallingTiles = []; // Array to store tiles that need to fall
+
+  // Mark tiles that need to fall
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < columns; c++) {
       let currentTile = board[r][c];
-      if (currentTile.src.includes("star")) {
-        setTimeout(() => {
-          for (let temp = r; temp > 0; temp--) {
-            swapTiles(board[temp - 1][c], board[temp][c]);
-          }
-        }, delay * (rows - 1 - r));
+      if (
+        currentTile.src.includes("star") &&
+        r > 0 && // Check if not on the top row
+        !board[r - 1][c].src.includes("star") // Check if tile above is not already marked
+      ) {
+        fallingTiles.push(currentTile); // Add tile to falling tiles array
       }
     }
   }
 
+  // Animate falling tiles
+  for (let i = 0; i < fallingTiles.length; i++) {
+    let currentTile = fallingTiles[i];
+    let [r, c] = currentTile.id.split("-").map(Number);
+
+    setTimeout(() => {
+      for (let temp = r; temp > 0; temp--) {
+        swapTiles(board[temp - 1][c], board[temp][c]);
+      }
+    }, delay * i);
+  }
+
+  // Update images after falling animation
   setTimeout(() => {
     for (let c = 0; c < columns; c++) {
-      for (let r = rows - 1; r >= 0; r--) {
+      for (let r = 0; r < rows; r++) {
         let currentTile = board[r][c];
         if (currentTile.src.includes("star")) {
-          setTimeout(() => {
-            currentTile.src = "./images/" + randomElement() + ".png";
-          }, delay * (rows - 1 - r));
+          currentTile.src = "./images/" + randomElement() + ".png";
         }
       }
     }
-  }, delay * rows);
+  }, delay * fallingTiles.length);
 }
+
 
 let molecules = {
   H2O: ["H", "O", "H"],
