@@ -6,13 +6,14 @@
     <title>Chemi Crush</title>
     <link rel="stylesheet" href="elements.css" />
     <script src="elements.js"></script>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <!-- <div class="navbar">
       <h1 class="navbar-brand">ChemiCrush</h1>
     </div> -->
     <video
-    autoplay
+      autoplay
       muted
       loop
       style="
@@ -27,7 +28,36 @@
       <source src="background_video.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>
+
+    <div id="info-box">
+      <h2>Rulebook:</h2>
+      <div id="rules">
+        <p>
+          1. Match elements, according to the molecules that can be formed, in a
+          row or column to crush them and earn points.
+        </p>
+        <p>
+          2. Inert Gases like He, Ne, Xe, Ar, Rn will crush when they reach the
+          bottom.
+        </p>
+        <p>
+          3. Crushed molecules will earn you points based on how big the
+          molecule is.
+        </p>
+        <n>4. Each move deducts 1 point from the score!.</n>
+      </div>
+      <h2>Selected Element:</h2>
+      <div id="element-info">
+        Information about the selected element will be displayed here 
+      </div>
+    </div>
     <h1>Score: <span id="score">0</span></h1>
     <div id="board"></div>
+    <div id="swapped-elements" class="swapped-elements"></div>
+    <div id="end">
+      <a href="path_to_your_page.html" target="_blank">
+        <button>End Game</button>
+      </a>
+    </div>
   </body>
 </html>

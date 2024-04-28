@@ -58,3 +58,52 @@ iframe {
 .difficulty-select {
   font-size: 16px;
 }
+
+#info-box {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.swapped-elements {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 300px;
+  height: 500px;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+
+#element-info {
+  width: 200px; /* Set the width */
+  height: 100px; /* Set the height */
+  overflow: auto; /* Add scrollbar if content overflows */
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left; /* Align content to the left */
+  margin-top: 20px; /* Add margin from top */
+}
+
+#rules {
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  width: 200px;
+  margin-top: 30px; /* Add margin from top */
+}
+
+#rules p {
+  margin-bottom: 10px;
+}
+
+
