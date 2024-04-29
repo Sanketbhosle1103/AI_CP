@@ -65,7 +65,7 @@ iframe {
   left: 40px;
   transform: translateY(-50%);
   background-color: rgba(255, 255, 255, 0.7);
-  padding: 20px;
+  padding: 15px;
   border-radius: 10px;
 }
 
@@ -104,6 +104,21 @@ iframe {
 
 #rules p {
   margin-bottom: 10px;
+}
+
+#endbutton {
+  margin-top: 50px;
+  padding: 10px 20px; /* Add padding inside the button */
+  background-color: #007bff; /* Set the background color of the button */
+  color: white; /* Set the text color */
+  border: none; /* Remove the border */
+  border-radius: 5px; /* Add rounded corners */
+  cursor: pointer; /* Change cursor to pointer on hover */
+  font-size: 16px; /* Set the font size */
+}
+
+#endbutton:hover {
+  background-color: #0056b3; /* Change the background color on hover */
 }
 
 

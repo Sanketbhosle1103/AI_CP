@@ -8,7 +8,7 @@ var elements = [
   "S",
   "Br",
   "I",
-  "Mg",
+  // "Mg",
   "Cl",
   "He",
   "Ne",
@@ -17,7 +17,6 @@ var elements = [
   "Kr",
 ];
 
-// Map of element names to their full names and additional information
 let elementInfoMap = {
   H: {
     fullName: "Hydrogen",
@@ -79,13 +78,12 @@ let elementInfoMap = {
     fullName: "Krypton",
     info: "Krypton is a chemical element with symbol Kr and atomic number 36.",
   },
-  // Add more elements and their information as needed
 };
 
 var board = [];
 var rows = 9;
 var columns = 9;
-var score = 20;
+var score = 0;
 
 var board = new Array(rows);
 for (let i = 0; i < rows; i++) {
@@ -102,12 +100,16 @@ window.onload = function () {
 let maxLimit = 7;
 
 var elementLimits = {
-  H: maxLimit,
+  H: 20,
   O: maxLimit,
   Na: maxLimit,
   N: maxLimit,
   C: maxLimit,
   Ca: maxLimit,
+  S: maxLimit,
+  Br: maxLimit,
+  I: maxLimit,
+  Mg: maxLimit,
   Cl: maxLimit,
   He: maxLimit,
   Ne: maxLimit,
@@ -140,7 +142,7 @@ function startGame() {
       board[r][c] = tile;
     }
   }
-  console.log(board);
+  // console.log(board);
 }
 
 let firstClickedTile = null;
@@ -177,7 +179,7 @@ function updateInfoBox(selectedElement) {
       `;
     }
   } else {
-    infoBox.innerHTML = ""; // Clear the info box if no element is selected
+    infoBox.innerHTML = "";
   }
 }
 
@@ -233,6 +235,10 @@ let molecules = {
   Cl2: ["Cl", "Cl"],
   NaCl: ["Na", "Cl"],
   HCl: ["H", "Cl"],
+  MgCl2: ["Mg", "Cl", "Cl"],
+  HBr: ["H", "Br"],
+  MgOH2: ["Mg", "O", "H", "O", "H"],
+  HI: ["H", "I"],
 };
 
 function checkCrush() {
@@ -254,6 +260,7 @@ function checkCrush() {
 function gameOver() {
   alert("Game Over! Your score is less than 0.");
   score = 0;
+  window.location.href = "loser.html";
 }
 
 function dfs(currentTile) {
@@ -271,6 +278,7 @@ function dfs(currentTile) {
           temp = temp - 1;
           if (i == elements.length - 1) {
             temp = r;
+            let arr = [];
             score += elements.length - 1;
             for (let j = 0; j < elements.length; j++) {
               if (
@@ -282,9 +290,14 @@ function dfs(currentTile) {
                   board[temp][c].src.split("/").pop().split(".")[0]
                 ]++;
               }
+              arr.push(board[temp][c].src.split("/").pop().split(".")[0]);
               board[temp][c].src = "./images/star.png";
               temp--;
             }
+            // for (let i = 0; i < arr.length; i++) {
+            //   console.log(arr[i]);
+            // }
+            checkCompound(arr);
           }
         } else {
           break;
@@ -297,6 +310,7 @@ function dfs(currentTile) {
           if (i == elements.length - 1) {
             score += elements.length - 1;
             temp = r;
+            let arr = [];
             for (let j = 0; j < elements.length; j++) {
               if (
                 elementLimits[
@@ -307,9 +321,14 @@ function dfs(currentTile) {
                   board[temp][c].src.split("/").pop().split(".")[0]
                 ]++;
               }
+              arr.push(board[temp][c].src.split("/").pop().split(".")[0]);
               board[temp][c].src = "./images/star.png";
               temp++;
             }
+            // for (let i = 0; i < arr.length; i++) {
+            //   console.log(arr[i]);
+            // }
+            checkCompound(arr);
           }
         } else {
           break;
@@ -319,9 +338,11 @@ function dfs(currentTile) {
       for (let i = 0; i < elements.length; i++) {
         if (temp > 0 && board[r][temp].src.includes(elements[i])) {
           temp = temp - 1;
+
           if (i == elements.length - 1) {
             score += elements.length - 1;
             temp = c;
+            let arr = [];
             for (let j = 0; j < elements.length; j++) {
               if (
                 elementLimits[
@@ -332,9 +353,15 @@ function dfs(currentTile) {
                   board[temp][c].src.split("/").pop().split(".")[0]
                 ]++;
               }
+              arr.push(board[temp][c].src.split("/").pop().split(".")[0]);
+
               board[r][temp].src = "./images/star.png";
               temp--;
             }
+            // for (let i = 0; i < arr.length; i++) {
+            //   console.log(arr[i]);
+            // }
+            checkCompound(arr);
           }
         } else {
           break;
@@ -347,6 +374,7 @@ function dfs(currentTile) {
           if (i == elements.length - 1) {
             score += elements.length - 1;
             temp = c;
+            let arr = [];
             for (let j = 0; j < elements.length; j++) {
               if (
                 elementLimits[
@@ -357,9 +385,14 @@ function dfs(currentTile) {
                   board[temp][c].src.split("/").pop().split(".")[0]
                 ]++;
               }
+              arr.push(board[temp][c].src.split("/").pop().split(".")[0]);
               board[r][temp].src = "./images/star.png";
               temp++;
             }
+            // for (let i = 0; i < arr.length; i++) {
+            //   console.log(arr[i]);
+            // }
+            checkCompound(arr);
           }
         } else {
           break;
@@ -385,70 +418,78 @@ function getElementFromSrc(src) {
   return src.split("/").pop().split(".")[0];
 }
 
-function checkCompound(tile1, tile2) {
-  let element1 = getElementFromSrc(tile1.src);
-  let element2 = getElementFromSrc(tile2.src);
-
-  // Define compounds and their elements
-  let compounds = {
-    H2O: {
+function checkCompound(arr) {
+  var compounds = {
+    HHO: {
       elements: ["H", "O", "H"],
       info: "Water is a transparent, tasteless, odorless, and nearly colorless chemical substance, which is the main constituent of Earth's streams, lakes, and oceans, and the fluids of most living organisms.",
     },
-    CO2: {
+    COO: {
       elements: ["C", "O", "O"],
       info: "Carbon Dioxide is a colorless gas with a density about 60% higher than that of dry air. Carbon dioxide consists of a carbon atom covalently double bonded to two oxygen atoms.",
     },
-    CaCl2: {
+    CACLCL: {
       elements: ["Ca", "Cl", "Cl"],
       info: "Calcium Chloride is an inorganic compound, a salt with the chemical formula CaCl2. It is a white colored crystalline solid at room temperature, and it is highly soluble in water.",
     },
-    CH3: {
+    CHHH: {
       elements: ["C", "H", "H", "H"],
       info: "Methane is a chemical compound with the chemical formula CH4. It is a colorless, odorless gas, and the simplest alkane and the main component of natural gas.",
     },
-    N2: {
+    NN: {
       elements: ["N", "N"],
       info: "Nitrogen Gas is a diatomic molecule consisting of two nitrogen atoms. It is a colorless, odorless, and tasteless gas that makes up about 78% of the Earth's atmosphere.",
     },
-    O2: {
+    OO: {
       elements: ["O", "O"],
       info: "Oxygen Gas is a diatomic gas with the chemical formula O2. It is a colorless, odorless, and tasteless gas, the second-most abundant element in Earth's atmosphere.",
     },
-    H2: {
+    HH: {
       elements: ["H", "H"],
       info: "Hydrogen Gas is a diatomic gas with the chemical formula H2. It is the lightest element and the most abundant chemical substance in the universe.",
     },
-    Cl2: {
+    CLCL: {
       elements: ["Cl", "Cl"],
       info: "Chlorine Gas is a diatomic molecule consisting of two chlorine atoms. It is a yellow-green gas with a strong pungent odor, and it is a highly reactive element.",
     },
-    NaCl: {
+    NACL: {
       elements: ["Na", "Cl"],
       info: "Sodium Chloride, commonly known as salt, is an ionic compound with the chemical formula NaCl. It is a white crystalline solid that is essential for life in animals and humans.",
     },
-    HCl: {
+    HCL: {
       elements: ["H", "Cl"],
       info: "Hydrochloric Acid is a strong, corrosive acid with a chemical formula HCl. It is a colorless solution of hydrogen chloride in water, and it is used in various industrial processes.",
+    },
+    MGClCL: {
+      elements: ["Mg", "Cl", "Cl"],
+      info: "Magnesium Chloride is a compound with the formula MgCl2. It is a white crystalline solid that is very soluble in water.",
+    },
+    HBR: {
+      elements: ["H", "Br"],
+      info: "Hydrogen Bromide is a diatomic molecule consisting of hydrogen and bromine. It is a colorless gas that forms white fumes in moist air.",
+    },
+    MGOHOH: {
+      elements: ["Mg", "O", "H", "O", "H"],
+      info: "Magnesium Hydroxide is an inorganic compound with the chemical formula Mg(OH)2. It is a white solid with low solubility in water.",
+    },
+    HI: {
+      elements: ["H", "I"],
+      info: "Hydrogen Iodide is a diatomic molecule consisting of hydrogen and iodine. It is a colorless gas and a strong reducing agent.",
     },
   };
 
   // Check if the swapped elements form a compound
-  for (let compound in compounds) {
-    let compoundElements = compounds[compound].elements;
-    if (
-      (compoundElements[0] === element1 && compoundElements[1] === element2) ||
-      (compoundElements[0] === element2 && compoundElements[1] === element1)
-    ) {
-      // Compound formed, update score or perform other actions
-      score += compoundElements.length - 1;
-      document.getElementById("score").textContent = score;
-      // Return the compound and its information
-      return { compound: compound, info: compounds[compound].info };
-    }
-  }
+  let str = arr.join("");
+  let compoundInfo = compounds[str.toUpperCase()]; // Get the compound info
 
-  return null; // No compound formed
+  if (compoundInfo) {
+    // let compoundDiv = document.createElement("div");
+    // compoundDiv.classList.add("compound-info");
+    let swappedElementsDiv = document.getElementById("swapped-elements");
+    swappedElementsDiv.innerHTML = `<strong>Compound formed:</strong> ${str}<br/><strong>Information:</strong> ${compoundInfo.info}`;
+    // Scroll to the bottom of the swapped-elements div to show the latest compound info
+    swappedElementsDiv.scrollTop = swappedElementsDiv.scrollHeight;
+  }
 }
 
 let currentCompoundInfo = null; // Variable to store the current compound information
@@ -456,32 +497,16 @@ let currentCompoundInfo = null; // Variable to store the current compound inform
 function swapTiles(tile1, tile2) {
   tile1.classList.add("tile-animation");
   tile2.classList.add("tile-animation");
-  console.log(
-    "Swapped " +
-      getElementFromSrc(tile1.src) +
-      " & " +
-      getElementFromSrc(tile2.src)
-  );
+  // console.log(
+  //   "Swapped " +
+  //     getElementFromSrc(tile1.src) +
+  //     " & " +
+  //     getElementFromSrc(tile2.src)
+  // );
 
   let tempSrc = tile1.src;
   tile1.src = tile2.src;
   tile2.src = tempSrc;
-
-  // Check if a compound is formed
-  let compoundInfo = checkCompound(tile1, tile2);
-  if (compoundInfo) {
-    // Display swapped elements
-    let swappedElementsDiv = document.getElementById("swapped-elements");
-    swappedElementsDiv.innerHTML = `Compound formed: ${compoundInfo.compound}`;
-
-    // Print information for all compounds
-    for (let compound in compounds) {
-      if (compoundInfo.compound === compound) {
-        swappedElementsDiv.innerHTML += `<br/>Information: ${compoundInfo.info}`;
-         // Stop the loop once the compound information is displayed
-      }
-    }
-  }
 
   setTimeout(() => {
     tile1.classList.remove("tile-animation");
