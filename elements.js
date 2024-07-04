@@ -100,7 +100,7 @@ window.onload = function () {
 let maxLimit = 7;
 
 var elementLimits = {
-  H: 20,
+  H: maxLimit,
   O: maxLimit,
   Na: maxLimit,
   N: maxLimit,
@@ -158,7 +158,6 @@ function clickTile() {
     }
     firstClickedTile = null;
   }
-
   let selectedElement = getElementFromSrc(clickedTile.src);
   updateInfoBox(selectedElement);
 }
@@ -232,6 +231,7 @@ let molecules = {
   N2: ["N", "N"],
   O2: ["O", "O"],
   H2: ["H", "H"],
+  Br2: ["Br", "Br"],
   Cl2: ["Cl", "Cl"],
   NaCl: ["Na", "Cl"],
   HCl: ["H", "Cl"],
@@ -272,7 +272,7 @@ function dfs(currentTile) {
 
     if (currentTile.src.includes(elements[0])) {
       let temp = r;
-
+      //up
       for (let i = 0; i < elements.length; i++) {
         if (temp > 0 && board[temp][c].src.includes(elements[i])) {
           temp = temp - 1;
@@ -304,8 +304,9 @@ function dfs(currentTile) {
         }
       }
       temp = r;
+      //down
       for (let i = 0; i < elements.length; i++) {
-        if (temp < rows - 1 && board[temp + 1][c].src.includes(elements[i])) {
+        if (temp < rows - 1 && board[temp][c].src.includes(elements[i])) {
           temp = temp + 1;
           if (i == elements.length - 1) {
             score += elements.length - 1;
@@ -335,6 +336,7 @@ function dfs(currentTile) {
         }
       }
       temp = c;
+      //left
       for (let i = 0; i < elements.length; i++) {
         if (temp > 0 && board[r][temp].src.includes(elements[i])) {
           temp = temp - 1;
@@ -368,6 +370,7 @@ function dfs(currentTile) {
         }
       }
       temp = c;
+      //right
       for (let i = 0; i < elements.length; i++) {
         if (temp < columns - 1 && board[r][temp].src.includes(elements[i])) {
           temp = temp + 1;
